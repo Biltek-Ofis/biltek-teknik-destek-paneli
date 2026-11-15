@@ -12,6 +12,7 @@ import 'cagri_kayitlari/cagri_kayitlari.dart';
 import 'cihazlar.dart';
 import 'cihazlarim.dart';
 import 'detaylar/detaylar.dart';
+import 'kullanici_hesaplari/kullanici_hesaplari.dart';
 import 'malzeme_teslimi/malzeme_teslimi.dart';
 import 'notlar/notlar.dart';
 import 'sifreler/sifreler.dart';
@@ -65,6 +66,7 @@ class _AnasayfaState extends State<Anasayfa> {
         sayfa = CagriKayitlariSayfasi(kullanici: widget.kullanici);
         break;
       default:
+        // TODO: Bunun yerine enum kullan
         switch (widget.sayfa) {
           case "cagri":
             sayfa = CagriKayitlariSayfasi(kullanici: widget.kullanici);
@@ -82,6 +84,24 @@ class _AnasayfaState extends State<Anasayfa> {
             sayfa = MalzemeTeslimiSayfasi(
               kullanici: widget.kullanici,
               seciliSayfa: "malzeme_teslimi",
+            );
+            break;
+          case "yönetici_hesapları":
+            sayfa = KullaniciHesaplari(
+              kullanici: widget.kullanici,
+              kullaniciHesapTuru: KullaniciHesapTuru.yonetici,
+            );
+            break;
+          case "personel_hesapları":
+            sayfa = KullaniciHesaplari(
+              kullanici: widget.kullanici,
+              kullaniciHesapTuru: KullaniciHesapTuru.personel,
+            );
+            break;
+          case "musteri_hesapları":
+            sayfa = KullaniciHesaplari(
+              kullanici: widget.kullanici,
+              kullaniciHesapTuru: KullaniciHesapTuru.musteri,
             );
             break;
           default:

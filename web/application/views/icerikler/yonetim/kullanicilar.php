@@ -93,9 +93,6 @@ if (!DEMO) {
         $this->load->view("ogeler/kullanici_teknik_servis");
         echo '</div>
                                     <div class="row">';
-        $this->load->view("ogeler/kullanici_urun_duzenleme");
-        echo '</div><
-                                    div class="row">';
         $this->load->view("ogeler/kullanici_sifreler");
         echo '</div>';
     }
@@ -122,7 +119,6 @@ echo '
 if ($kullaniciTuru != 2) {
     echo '
                                 <th>Teknik Servis Elemanı</th>
-                                <th>Ürün Düzenleme</th>
                                 <th>Şifreler</th>';
 }
 echo '
@@ -147,9 +143,6 @@ foreach ($this->Kullanicilar_Model->kullanicilar(array("yonetici" => $kullaniciT
         echo '
                                     <td>
                                         ' . ($kullanici->teknikservis == 1 ? "Evet" : "Hayır") . '
-                                    </td>
-                                    <td>
-                                        ' . (($kullanici->urunduzenleme == 1 || $kullanici->yonetici) ? "Evet" : "Hayır") . '
                                     </td>
                                     <td>
                                         ' . (($kullanici->sifreler == 1 || $kullanici->yonetici) ? "Evet" : "Hayır") . '
@@ -208,7 +201,7 @@ foreach ($this->Kullanicilar_Model->kullanicilar(array("yonetici" => $kullaniciT
         $this->load->view("ogeler/kullanici_adi", array("value" => $kullanici->kullanici_adi, "id" => $kullanici->id, "doldurma" => FALSE));
         echo '</div>
                                                         <div class="row">';
-        $this->load->view("ogeler/kullanici_sifre", array("value" => "", "id" => $kullanici->id, "sifre_type" => "text"));
+        $this->load->view("ogeler/kullanici_sifre", array("value" => "", "id" => $kullanici->id, "sifre_type" => "text", "required" => FALSE));
         echo '</div>';
         if ($kullaniciTuru != 2) {
             echo '
@@ -217,9 +210,6 @@ foreach ($this->Kullanicilar_Model->kullanicilar(array("yonetici" => $kullaniciT
             echo '</div>
                                                         <div class="row">';
             $this->load->view("ogeler/kullanici_teknik_servis", array("value" => $kullanici->teknikservis, "id" => $kullanici->id));
-            echo '</div>
-                                                        <div class="row">';
-            $this->load->view("ogeler/kullanici_urun_duzenleme", array("value" => $kullanici->urunduzenleme, "id" => $kullanici->id, "yonetici" => $kullanici->yonetici));
             echo '</div>
                                                         <div class="row">';
             $this->load->view("ogeler/kullanici_sifreler", array("value" => $kullanici->sifreler, "id" => $kullanici->id, "yonetici" => $kullanici->yonetici));

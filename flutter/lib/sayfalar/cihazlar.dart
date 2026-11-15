@@ -822,6 +822,73 @@ Drawer biltekDrawer(
                   }
                 : null,
           ),
+        if (kullanici.yonetici)
+          ListTile(
+            contentPadding: titlePadding,
+            title: const Text(
+              "Yönetim",
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ),
+        if (kullanici.yonetici) ...[
+          ListTile(
+            contentPadding: linkPadding,
+            title: const Text("Yönetici Hesapları"),
+            selected: seciliSayfa == "Yönetici Hesapları",
+            onTap: seciliSayfa != "Yönetici Hesapları"
+                ? () {
+                    Navigator.pop(context);
+                    Navigator.of(context).pushAndRemoveUntil(
+                      MaterialPageRoute(
+                        builder: (context) => Anasayfa(
+                          sayfa: "yönetici_hesapları",
+                          kullanici: kullanici,
+                        ),
+                      ),
+                      (route) => false,
+                    );
+                  }
+                : null,
+          ),
+          ListTile(
+            contentPadding: linkPadding,
+            title: const Text("Personel Hesapları"),
+            selected: seciliSayfa == "Personel Hesapları",
+            onTap: seciliSayfa != "Personel Hesapları"
+                ? () {
+                    Navigator.pop(context);
+                    Navigator.of(context).pushAndRemoveUntil(
+                      MaterialPageRoute(
+                        builder: (context) => Anasayfa(
+                          sayfa: "personel_hesapları",
+                          kullanici: kullanici,
+                        ),
+                      ),
+                      (route) => false,
+                    );
+                  }
+                : null,
+          ),
+          ListTile(
+            contentPadding: linkPadding,
+            title: const Text("Müşteri Hesapları"),
+            selected: seciliSayfa == "Müşteri Hesapları",
+            onTap: seciliSayfa != "Müşteri Hesapları"
+                ? () {
+                    Navigator.pop(context);
+                    Navigator.of(context).pushAndRemoveUntil(
+                      MaterialPageRoute(
+                        builder: (context) => Anasayfa(
+                          sayfa: "musteri_hesapları",
+                          kullanici: kullanici,
+                        ),
+                      ),
+                      (route) => false,
+                    );
+                  }
+                : null,
+          ),
+        ],
       ],
     ),
   );

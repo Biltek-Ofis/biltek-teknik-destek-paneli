@@ -367,6 +367,7 @@ class BiltekSelect<T> extends StatelessWidget {
     this.items,
     this.onChanged,
     this.errorText,
+    this.readOnly = false,
     this.width,
   });
   final String? title;
@@ -374,6 +375,7 @@ class BiltekSelect<T> extends StatelessWidget {
   final List<DropdownMenuItem<T>>? items;
   final Function(T?)? onChanged;
   final String? errorText;
+  final bool readOnly;
   final double? width;
 
   @override
@@ -381,36 +383,46 @@ class BiltekSelect<T> extends StatelessWidget {
     return Container(
       padding: EdgeInsets.only(top: 15),
       width: width ?? MediaQuery.of(context).size.width,
-      child: DropdownButtonFormField<T>(
-        decoration: InputDecoration(
-          labelText: title,
-          border: OutlineInputBorder(
-            borderSide: BorderSide(
-              color: errorText != null
-                  ? Theme.of(context).colorScheme.error
-                  : Theme.of(context).colorScheme.primary,
+      child: IgnorePointer(
+        ignoring: readOnly,
+        child: ExcludeFocus(
+          excluding: readOnly,
+          child: DropdownButtonFormField<T>(
+            decoration: InputDecoration(
+              labelText: title,
+              border: OutlineInputBorder(
+                borderSide: BorderSide(
+                  color: errorText != null
+                      ? Theme.of(context).colorScheme.error
+                      : Theme.of(context).colorScheme.primary,
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderSide: BorderSide(
+                  color: errorText != null
+                      ? Theme.of(context).colorScheme.error
+                      : Theme.of(context).colorScheme.primary,
+                ),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderSide: BorderSide(
+                  color: errorText != null
+                      ? Theme.of(context).colorScheme.error
+                      : Theme.of(context).colorScheme.primary,
+                ),
+              ),
+              errorText: errorText,
+              filled: readOnly,
+              fillColor: readOnly
+                  ? Theme.of(context).disabledColor.withValues(alpha: 0.05)
+                  : null,
             ),
+            isExpanded: true,
+            initialValue: value,
+            items: items,
+            onChanged: readOnly ? null : onChanged,
           ),
-          focusedBorder: OutlineInputBorder(
-            borderSide: BorderSide(
-              color: errorText != null
-                  ? Theme.of(context).colorScheme.error
-                  : Theme.of(context).colorScheme.primary,
-            ),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderSide: BorderSide(
-              color: errorText != null
-                  ? Theme.of(context).colorScheme.error
-                  : Theme.of(context).colorScheme.primary,
-            ),
-          ),
-          errorText: errorText,
         ),
-        isExpanded: true,
-        initialValue: value,
-        items: items,
-        onChanged: onChanged,
       ),
     );
   }

@@ -1454,4 +1454,166 @@ class App extends CI_Controller
             echo json_encode($this->hataMesaji(1));
         }
     }
+
+    public function kullanicilar()
+    {
+        $this->headerlar();
+        $token = $this->tokenPost();
+        if (isset($token)) {
+            if ($this->token($token)) {
+                $ku = $this->Kullanicilar_Model->kullaniciKontrol();
+                if ($ku != null) {
+                    if ($ku->musteri != 1) {
+                        $arama = $this->input->post("arama");
+                        $kullaniciTuru = $this->input->post("kullanici_turu");
+                        if (!isset($kullaniciTuru)) {
+                            $kullaniciTuru = 1;
+                        } else {
+                            $kullaniciTuru = intval($kullaniciTuru);
+                        }
+                        echo json_encode($this->Kullanicilar_Model->kullanicilar(
+                            array("yonetici" => $kullaniciTuru == 1 ? 1 : 0, "musteri" => $kullaniciTuru == 2 ? 1 : 0),
+                            isset($arama) ? $arama : "",
+                        ));
+                    }
+                } else {
+                    echo json_encode($this->hataMesaji(1));
+                }
+            } else {
+                echo json_encode($this->hataMesaji(1));
+            }
+        } else {
+            echo json_encode($this->hataMesaji(1));
+        }
+    }
+    public function kullaniciEkle()
+    {
+        $this->headerlar();
+        $token = $this->tokenPost();
+        if (isset($token)) {
+            if ($this->token($token)) {
+                $ku = $this->Kullanicilar_Model->kullaniciKontrol();
+                if ($ku != null) {
+                    if ($ku->musteri != 1 && $ku->yonetici == 1) {
+                        $veri = $this->Kullanicilar_Model->kullaniciPost(true);
+                        if ($this->Kullanicilar_Model->kullaniciAdiKontrol($veri["kullanici_adi"])) {
+                            $sifre = $veri["sifre"];
+                            $veri["sifre"] = $this->Islemler_Model->sifrele($sifre);
+                            $hesap_turu = $this->input->post("hesap_turu");
+                            if (!isset($hesap_turu)) {
+                                $hesap_turu = "0";
+                            } else {
+                                $hesap_turu = strval($hesap_turu);
+                            }
+                            if ($hesap_turu == "2") {
+                                $veri["musteri"] = 1;
+                            }
+                            $ekle = $this->Kullanicilar_Model->ekle($veri);
+                            if ($ekle) {
+                                echo json_encode(array("sonuc" => 1));
+                            } else {
+                                echo json_encode($this->hataMesaji(1));
+                            }
+                        } else {
+                            echo json_encode($this->hataMesaji(1));
+                        }
+                    } else {
+                        echo json_encode($this->hataMesaji(1));
+                    }
+                } else {
+                    echo json_encode($this->hataMesaji(1));
+                }
+            } else {
+                echo json_encode($this->hataMesaji(1));
+            }
+        } else {
+            echo json_encode($this->hataMesaji(1));
+        }
+    }
+    public function kullaniciDuzenle()
+    {
+        $this->headerlar();
+        $token = $this->tokenPost();
+        if (isset($token)) {
+            if ($this->token($token)) {
+                $ku = $this->Kullanicilar_Model->kullaniciKontrol();
+                if ($ku != null) {
+                    if ($ku->musteri != 1 && $ku->yonetici == 1) {
+                        $id = $this->input->post("id");
+                        if (isset($id) && strlen($id) > 0) {
+                            $veri = $this->Kullanicilar_Model->kullaniciPost(true);
+                            if ($this->Kullanicilar_Model->kullaniciAdiKontrol($veri["kullanici_adi"]) || $veri["kullanici_adi"] == $this->input->post("kullanici_adi_orj" . $id)) {
+                                $kullanicilar = $this->Kullanicilar_Model->kullaniciGetir($id);
+                                if (count($kullanicilar) > 0) {
+                                    if (isset($veri["sifre"]) && strlen($veri["sifre"]) == 0) {
+                                        unset($veri["sifre"]);
+                                    } else if (isset($veri["sifre"]) && strlen($veri["sifre"]) > 0) {
+                                        if (strlen($veri["sifre"]) >= 6) {
+                                            $veri["sifre"] = $this->Islemler_Model->sifrele($veri["sifre"]);
+                                        } else {
+                                            echo json_encode($this->hataMesaji(1));
+                                            return;
+                                        }
+                                    }
+                                    $duzenle = $this->Kullanicilar_Model->duzenle($id, $veri);
+                                    if ($duzenle) {
+                                        echo json_encode(array("sonuc" => 1));
+                                    } else {
+                                        echo json_encode($this->hataMesaji(1));
+                                    }
+                                } else {
+                                    echo json_encode($this->hataMesaji(1));
+                                }
+                            } else {
+                                echo json_encode($this->hataMesaji(1));
+                            }
+                        } else {
+                            echo json_encode($this->hataMesaji(1));
+                        }
+                    } else {
+                        echo json_encode($this->hataMesaji(1));
+                    }
+                } else {
+                    echo json_encode($this->hataMesaji(1));
+                }
+            } else {
+                echo json_encode($this->hataMesaji(1));
+            }
+        } else {
+            echo json_encode($this->hataMesaji(1));
+        }
+    }
+    public function kullaniciSil()
+    {
+        $this->headerlar();
+        $token = $this->tokenPost();
+        if (isset($token)) {
+            if ($this->token($token)) {
+                $ku = $this->Kullanicilar_Model->kullaniciKontrol();
+                if ($ku != null) {
+                    if ($ku->musteri != 1 && $ku->yonetici == 1) {
+                        $id = $this->input->post("id");
+                        if (isset($id) && strlen($id) > 0) {
+                            $sil = $this->Kullanicilar_Model->sil($id);
+                            if ($sil) {
+                                echo json_encode(array("sonuc" => 1));
+                            } else {
+                                echo json_encode($this->hataMesaji(1));
+                            }
+                        } else {
+                            echo json_encode($this->hataMesaji(1));
+                        }
+                    } else {
+                        echo json_encode($this->hataMesaji(1));
+                    }
+                } else {
+                    echo json_encode($this->hataMesaji(1));
+                }
+            } else {
+                echo json_encode($this->hataMesaji(1));
+            }
+        } else {
+            echo json_encode($this->hataMesaji(1));
+        }
+    }
 }

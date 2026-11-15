@@ -67,6 +67,11 @@ class Ayarlar {
   static String get sifreDuzenle => "${appUrl}sifreDuzenle/";
   static String get sifreSil => "${appUrl}sifreSil/";
 
+  static String get kullanicilar => "${appUrl}kullanicilar/";
+  static String get kullaniciEkle => "${appUrl}kullaniciEkle/";
+  static String get kullaniciDuzenle => "${appUrl}kullaniciDuzenle/";
+  static String get kullaniciSil => "${appUrl}kullaniciSil/";
+
   static String get qrEkle => "${appUrl}qrEkle/";
 
   // Deeplinks

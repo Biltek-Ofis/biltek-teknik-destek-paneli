@@ -105,7 +105,7 @@ class Kullanicilar_Model extends CI_Model
             return null;
         }
     }
-    public function kullanicilar($where = array())
+    public function kullanicilar($where = array(), $arama = "")
     {
         $kullanici_adi_var = False;
         foreach ($where as $key => $value) {
@@ -113,7 +113,18 @@ class Kullanicilar_Model extends CI_Model
                 $kullanici_adi_var = True;
             }
         }
-        return $this->db->reset_query()->where($where)->get($this->kullanicilarTabloAdi())->result();
+        $query = $this->db->reset_query();
+        if(strlen($arama) > 0){
+            if($kullanici_adi_var){
+                unset($where["kullanici_adi"]);
+            }
+            $query = $query->group_start();
+            $query = $query->like("kullanici_adi", $arama);
+            $query = $query->or_like("ad_soyad", $arama);
+            $query = $query->group_end();
+        }
+        $query = $query->where($where);
+        return $query->get($this->kullanicilarTabloAdi())->result();
     }
     public function teknikServis($where = array()){
         $where["teknikservis"] = "1";
@@ -433,12 +444,15 @@ class Kullanicilar_Model extends CI_Model
         $veri = array(
             "kullanici_adi" => $this->input->post("kullanici_adi"),
             "ad_soyad" => $this->input->post("ad_soyad"),
-            "sifre" => $this->input->post("sifre"),
         );
+        $sifre = $this->input->post("sifre");
         $teknikservis = $this->input->post("teknikservis");
         $urunduzenleme = $this->input->post("urunduzenleme");
         $sifreler = $this->input->post("sifreler");
         $musteri = $this->input->post("musteri");
+        if (isset($sifre)) {
+            $veri["sifre"] = $sifre;
+        }
         if (isset($teknikservis)) {
             $veri["teknikservis"] = $teknikservis;
         }

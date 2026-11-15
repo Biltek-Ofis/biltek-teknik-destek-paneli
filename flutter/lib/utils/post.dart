@@ -155,7 +155,7 @@ class BiltekPost {
     }
   }
 
-  Future<String?> kullaniciDuzenle({
+  Future<String?> kullaniciBenDuzenle({
     required String auth,
     required String adSoyad,
     required String kullaniciAdiOrjinal,
@@ -1160,6 +1160,130 @@ class BiltekPost {
 
   Future<bool> sifreSil({required int id}) async {
     var response = await post(Ayarlar.sifreSil, {"id": id.toString()});
+    var resp = await response.stream.bytesToString();
+    if (response.statusCode == 201) {
+      try {
+        Map<String, dynamic> map =
+            jsonDecode("${resp.split("}")[0]}}") as Map<String, dynamic>;
+        if (map.containsKey("sonuc") && map["sonuc"].toString() == "1") {
+          return true;
+        }
+      } on Exception catch (e) {
+        biltekPrint(e.toString());
+      }
+    }
+    return false;
+  }
+
+  Future<List<KullaniciModel>> kullanicilariGetir({
+    required String kullaniciTuru,
+    String? arama,
+  }) async {
+    Map<String, String> postData = {};
+
+    if (arama != null) {
+      postData.addAll({"arama": arama});
+    }
+    postData.addAll({"kullanici_turu": kullaniciTuru});
+
+    var response = await post(Ayarlar.kullanicilar, postData);
+    var resp = await response.stream.bytesToString();
+    if (response.statusCode == 201) {
+      try {
+        List<dynamic> kullanicilar = jsonDecode(resp) as List<dynamic>;
+        return kullanicilar
+            .map(
+              (kullanici) =>
+                  KullaniciModel.fromJson(kullanici as Map<String, dynamic>),
+            )
+            .toList();
+      } on Exception catch (e) {
+        biltekPrint(
+          "Kullanıcılar yüklenirken bir hata oluştu.\n${e.toString()}",
+        );
+        return [];
+      }
+    } else {
+      biltekPrint(
+        "Kullanıcılar yüklenirken bir hata oluştu. Lütfen daha sonra tekrar deneyin",
+      );
+      return [];
+    }
+  }
+
+  Future<bool> kullaniciEkle({
+    required String adSoyad,
+    required String kullaniciAdi,
+    required String sifre,
+    required int hesapTuru,
+    required int yonetici,
+    required int teknikServis,
+    required int sifreler,
+  }) async {
+    var response = await post(Ayarlar.kullaniciEkle, {
+      "ad_soyad": adSoyad,
+      "kullanici_adi": kullaniciAdi,
+      "sifre": sifre,
+      "hesap_turu": hesapTuru.toString(),
+      "yonetici": yonetici.toString(),
+      "teknikservis": teknikServis.toString(),
+      "sifreler": sifreler.toString(),
+    });
+    var resp = await response.stream.bytesToString();
+    if (response.statusCode == 201) {
+      try {
+        Map<String, dynamic> map =
+            jsonDecode("${resp.split("}")[0]}}") as Map<String, dynamic>;
+        if (map.containsKey("sonuc")) {
+          return true;
+        }
+      } on Exception catch (e) {
+        biltekPrint(e.toString());
+      }
+    }
+    return false;
+  }
+
+  Future<bool> kullaniciDuzenle({
+    required int id,
+    required String adSoyad,
+    required String kullaniciAdi,
+    required String? sifre,
+    required int hesapTuru,
+    required int yonetici,
+    required int teknikServis,
+    required int sifreler,
+  }) async {
+    Map<String, String> postData = {
+      "id": id.toString(),
+      "ad_soyad": adSoyad,
+      "kullanici_adi": kullaniciAdi,
+      "hesap_turu": hesapTuru.toString(),
+      "yonetici": yonetici.toString(),
+      "teknikservis": teknikServis.toString(),
+      "sifreler": sifreler.toString(),
+    };
+    if (sifre != null && sifre.isNotEmpty) {
+      postData.addAll({"sifre": sifre});
+    }
+    var response = await post(Ayarlar.kullaniciDuzenle, postData);
+    var resp = await response.stream.bytesToString();
+    if (response.statusCode == 201) {
+      try {
+        Map<String, dynamic> map =
+            jsonDecode("${resp.split("}")[0]}}") as Map<String, dynamic>;
+        if (map.containsKey("sonuc") && map["sonuc"].toString() == "1") {
+          return true;
+        }
+      } on Exception catch (e) {
+        biltekPrint(e.toString());
+      }
+    }
+    return false;
+  }
+
+  Future<bool> kullaniciSil({required int id}) async {
+    var response = await post(Ayarlar.kullaniciSil, {"id": id.toString()});
     var resp = await response.stream.bytesToString();
     if (response.statusCode == 201) {
       try {
