@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:flutter_inappwebview_forge/flutter_inappwebview_forge.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../main.dart';

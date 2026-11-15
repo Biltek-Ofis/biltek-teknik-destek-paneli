@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
-import 'package:flutter_ringtone_player/flutter_ringtone_player.dart';
+import 'package:flutter_ringtone_player_plus/flutter_ringtone_player_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:simple_barcode_scanner/screens/shared.dart';
 import 'package:simple_barcode_scanner/simple_barcode_scanner.dart';
@@ -925,11 +925,13 @@ Future<void> barkodTara(
           if (!kIsWeb &&
               (Platform.isAndroid || Platform.isIOS) &&
               !sadeceGiris) {
-            await FlutterRingtonePlayer().play(
-              fromAsset: BiltekAssets.barkod,
-              looping: false,
-              asAlarm: false,
-              volume: 0.5,
+            await RingtonePlayer().play(
+              RingtoneSource.asset(BiltekAssets.barkod),
+              options: const PlaybackOptions(
+                volume: 0.5,
+                looping: false,
+                usage: SoundUsage.notification,
+              ),
             );
           }
           Future.delayed(Duration(seconds: 1), () async {

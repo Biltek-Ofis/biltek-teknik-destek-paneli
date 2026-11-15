@@ -1,13 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_ringtone_player/flutter_ringtone_player.dart';
+import 'package:flutter_ringtone_player_plus/flutter_ringtone_player_plus.dart';
 import 'package:overlay_support/overlay_support.dart';
 import 'package:universal_io/io.dart';
 
 void showNotification({String? title, String? body, Duration? duration}) {
   if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) {
-    FlutterRingtonePlayer().playNotification();
+    RingtonePlayer().playNotification();
   }
   showOverlayNotification(
     (context) {

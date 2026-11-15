@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 import subprocess, shutil
 
-skip_android_dependency_validation = True
+skip_android_dependency_validation = False
 
 load_dotenv()
 
