@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../models/bildirim.dart';
 import '../../models/cihaz_duzenleme/cihaz_turleri.dart';

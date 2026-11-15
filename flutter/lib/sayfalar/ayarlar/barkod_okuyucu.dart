@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_barcode_scanner/simple_barcode_scanner.dart';
 
 import '../../utils/barkod_okuyucu.dart';

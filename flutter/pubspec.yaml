@@ -48,6 +48,8 @@ dependencies:
   in_app_update: ^5.0.0
   flutter_inappwebview_forge: ^2.1.79
   flutter_ringtone_player_plus: ^1.0.0
+  material_ui: any
+  cupertino_ui: any
 dev_dependencies:
   flutter_test:
     sdk: flutter

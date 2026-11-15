@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 /// A widget for picking a month and year using a Cupertino-style date picker.
 class TarihSec extends StatelessWidget {

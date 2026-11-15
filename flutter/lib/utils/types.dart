@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 typedef AramaDurumu = Function(bool durum);
 typedef AramaText = Function(String value);
