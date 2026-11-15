@@ -1,14 +1,15 @@
 import 'dart:async';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../models/kullanici.dart';
 import '../../utils/common.dart';
 import '../../utils/post.dart';
 import '../../utils/types.dart';
+import '../cihazlar.dart';
 import 'kullanici_ekle_duzenle.dart';
 
 enum KullaniciHesapTuru { personel, yonetici, musteri }
@@ -93,7 +94,7 @@ class _KullaniciHesaplariState extends State<KullaniciHesaplari> {
         if (didPop) {
           return;
         }
-        NavigatorState navigatorState = Navigator.of(context);
+        //NavigatorState navigatorState = Navigator.of(context);
         bool kapat = true;
         if (aramaEtkin || arama.isNotEmpty) {
           _aramaDurumuDuzenle(false);
@@ -102,11 +103,26 @@ class _KullaniciHesaplariState extends State<KullaniciHesaplari> {
         }
 
         if (kapat) {
-          //SystemChannels.platform.invokeMethod('SystemNavigator.pop');
-          navigatorState.pop(result);
+          SystemChannels.platform.invokeMethod('SystemNavigator.pop');
+          //navigatorState.pop(result);
         }
       },
       child: Scaffold(
+        drawer: aramaEtkin
+            ? null
+            : biltekDrawer(
+                context,
+                kullanici: widget.kullanici,
+                seciliSayfa:
+                    widget.kullaniciHesapTuru == KullaniciHesapTuru.yonetici
+                    ? "yönetici_hesapları"
+                    : (widget.kullaniciHesapTuru == KullaniciHesapTuru.personel
+                          ? "personel_hesapları"
+                          : (widget.kullaniciHesapTuru ==
+                                    KullaniciHesapTuru.musteri
+                                ? "musteri_hesapları"
+                                : "")),
+              ),
         appBar: aramaEtkin
             ? AppBar(
                 automaticallyImplyLeading: false,
