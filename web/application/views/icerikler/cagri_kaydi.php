@@ -2,12 +2,67 @@
 $this->load->view("inc/datatables_scripts");
 $this->load->view("inc/style_tablo");
 $this->load->view("inc/styles_important");
+$ayarlar = $this->Ayarlar_Model->getir();
 function donusturOnclick($oge)
 {
     return str_replace("'", "\'", trim(preg_replace('/\s\s+/', '<br>', $oge)));
 }
 ?>
 <script>
+    var sayfaSayisiKonumu = "1";
+    var sayfaSayisiGoster = true;
+    var customize = function (doc) {
+        /*doc["header"] = (function(page, pages) {
+            return {
+                columns: [
+                    {
+                        alignment: "left",
+                        text: [
+                            { text: "Cihaz Sayısı: " + cihazSayisi() + (ucretGoster ?  ", KDV\'siz Tutar: " + tutarHesapla() + " TL, KDV: " + kdvHesapla() + " TL, Genel Toplam: " + genelToplamHesapla() + " TL" : ""), italics: true },
+                        ]
+                    }
+                ],
+                margin: [10, 10],
+                fontSize:16
+            }
+        });*/
+        if (sayfaSayisiGoster) {
+            doc["footer"] = (function (page, pages) {
+                return {
+                    columns: [
+                        sayfaSayisiKonumu == "3" ? {
+                            alignment: "left",
+                            text: [
+                                { text: page.toString(), italics: true },
+                            ]
+                        } : "",
+                        sayfaSayisiKonumu == "2" ? {
+                            alignment: "center",
+                            text: [
+                                { text: page.toString(), italics: true },
+                            ]
+                        } : "",
+                        sayfaSayisiKonumu == "1" ? {
+                            alignment: "right",
+                            text: [
+                                { text: page.toString(), italics: true },
+                            ]
+                        } : ""
+                    ],
+                    margin: [10, 10],
+                    fontSize: 16
+                }
+            });
+        }
+        //doc.defaultStyle.fontSize = 16;
+    }
+    function baslik() {
+        var bugun = new Date();
+        bugun.setDate(bugun.getDate() + 20);
+        return "<?= $ayarlar->site_basligi; ?> Teknik Servis Raporu - " + bugun.getFullYear() + "/"
+            + ("0" + bugun.getMonth()).slice(-2) + "/"
+            + ("0" + bugun.getDate()).slice(-2) + " " + ("0" + (bugun.getHours())).slice(-2) + ":" + ("0" + (bugun.getMinutes())).slice(-2);
+    }
     $(document).ready(function () {
         <?php
         if (isset($_GET["servisNo"])) {
@@ -18,7 +73,36 @@ function donusturOnclick($oge)
         ?>
         ayrilma_durumu_tetikle = false;
         try {
-            var cagriTablosu = $("#cagriKaydiTablosu").DataTable(<?= $this->Islemler_Model->datatablesAyarlari('[0, "desc"]', 'true', "", "", TRUE); ?>);
+            var columnFilters = ':not(:last-child):not(:nth-last-child(2)):not(:eq(1))';
+            var cagriTablosu = $("#cagriKaydiTablosu").DataTable(<?= $this->Islemler_Model->datatablesAyarlari('[0, "desc"]', 'true', '
+                "buttons": [{
+                    extend: "csv",
+                    title: baslik(),
+                    pageSize: "LEGAL",
+                    title: baslik(),
+                    exportOptions: { columns: columnFilters }
+                }, {
+                    extend: "excel",
+                    title: baslik(),
+                    pageSize: "LEGAL",
+                    exportOptions: { columns: columnFilters }
+                }, {
+                    extend: "pdfHtml5",
+                    orientation: "landscape",
+                    pageSize: "LEGAL",
+                    title: baslik(),
+                    customize: customize,
+                    exportOptions: { columns: columnFilters }
+                }],', "", TRUE, array('{ targets: 6, visible: false }')); ?>);
+            $("#csvDonustur").on("click", function () {
+                cagriTablosu.button(0).trigger();
+            });
+            $("#excDonustur").on("click", function () {
+                cagriTablosu.button(1).trigger();
+            });
+            $("#pdfDonustur").on("click", function () {
+                cagriTablosu.button(2).trigger();
+            });
         } catch (error) {
             console.error(error);
         }
@@ -156,6 +240,22 @@ if ($this->Giris_Model->kullaniciGiris()) {
                     <?php
                 }
                 ?>
+
+                <div class="row w-100">
+                    <div class="col-6 col-lg-6">
+                    </div>
+                    <div class="col-6 col-lg-6 text-end">
+                        <button id="csvDonustur" type="button" class="btn btn-primary mr-2 mb-2">
+                            CSV
+                        </button>
+                        <button id="excDonustur" type="button" class="btn btn-primary mr-2 mb-2">
+                            Excel
+                        </button>
+                        <button id="pdfDonustur" type="button" class="btn btn-primary mb-2">
+                            PDF
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="table-responsive">
@@ -174,6 +274,7 @@ if ($this->Giris_Model->kullaniciGiris()) {
                         <th>Servis No</th>
                         <th>Cihaz Türü</th>
                         <th>Cihaz Marka - Model</th>
+                        <th>Seri No</th>
                         <th>Kayıt Tarihi</th>
                         <th>Durum</th>
                         <?php
@@ -207,11 +308,14 @@ if ($this->Giris_Model->kullaniciGiris()) {
                                 <?php
                             }
                             ?>
-                            <td><?= $cagri->cihazInfo != null ? $cagri->cihazInfo->musteri_adi : $cagri->bolge . " - " . $cagri->birim; ?></td>
+                            <td><?= $cagri->cihazInfo != null ? $cagri->cihazInfo->musteri_adi : $cagri->bolge . " - " . $cagri->birim; ?>
+                            </td>
                             <td><?= $cagri->cihazInfo != null ? $cagri->cihazInfo->servis_no : "-"; ?></td>
                             <td><?= $this->Cihazlar_Model->cihazTuru($cagri->cihazInfo != null ? $cagri->cihazInfo->cihaz_turu : $cagri->cihaz_turu); ?>
                             </td>
                             <td><?= ($cagri->cihazInfo != null ? $cagri->cihazInfo->cihaz : $cagri->cihaz) . ' - ' . ($cagri->cihazInfo != null ? $cagri->cihazInfo->cihaz_modeli : $cagri->cihaz_modeli); ?>
+                            </td>
+                            <td><?= ($cagri->cihazInfo != null ? $cagri->cihazInfo->seri_no : $cagri->seri_no); ?>
                             </td>
                             <td><?= $this->Islemler_Model->tarihDonustur($cagri->tarih); ?></td>
                             <td>
