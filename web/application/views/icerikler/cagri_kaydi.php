@@ -58,9 +58,8 @@ function donusturOnclick($oge)
     }
     function baslik() {
         var bugun = new Date();
-        bugun.setDate(bugun.getDate() + 20);
         return "<?= $ayarlar->site_basligi; ?> Teknik Servis Raporu - " + bugun.getFullYear() + "/"
-            + ("0" + bugun.getMonth()).slice(-2) + "/"
+            + ("0" + (bugun.getMonth() + 1)).slice(-2) + "/"
             + ("0" + bugun.getDate()).slice(-2) + " " + ("0" + (bugun.getHours())).slice(-2) + ":" + ("0" + (bugun.getMinutes())).slice(-2);
     }
     $(document).ready(function () {
@@ -73,7 +72,7 @@ function donusturOnclick($oge)
         ?>
         ayrilma_durumu_tetikle = false;
         try {
-            var columnFilters = ':not(:last-child):not(:nth-last-child(2)):not(:eq(1))';
+            var columnFilters = ':not(:last-child):not(:nth-last-child(2)):not(:nth-last-child(3)):not(:eq(1))';
             var cagriTablosu = $("#cagriKaydiTablosu").DataTable(<?= $this->Islemler_Model->datatablesAyarlari('[0, "desc"]', 'true', '
                 "buttons": [{
                     extend: "csv",
