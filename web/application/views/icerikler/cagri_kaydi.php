@@ -72,7 +72,7 @@ function donusturOnclick($oge)
         ?>
         ayrilma_durumu_tetikle = false;
         try {
-            var columnFilters = ':not(:last-child):not(:nth-last-child(2)):not(:nth-last-child(3)):not(:eq(1))';
+            var columnFilters = ':not(:last-child):not(:nth-last-child(2))<?= (($this->Giris_Model->kullaniciGiris()) ? ":not(:nth-last-child(3)):not(:eq(1))": "");?>';
             var cagriTablosu = $("#cagriKaydiTablosu").DataTable(<?= $this->Islemler_Model->datatablesAyarlari('[0, "desc"]', 'true', '
                 "buttons": [{
                     extend: "csv",
